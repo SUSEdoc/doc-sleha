@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Upgrading your cluster and updating software packages | Administration Guide | SLE HA 15 SP6</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
-<meta name="dcterms.created" content="2026-10-14"/>
-<meta name="dcterms.modified" content="2026-10-14"/>
-<meta name="dcterms.dateSubmitted" content="2026-11-02"/>
+<meta name="dcterms.created" content="2026-11-17"/>
+<meta name="dcterms.modified" content="2026-11-17"/>
+<meta name="dcterms.dateSubmitted" content="2026-11-19"/>
 <meta name="title" content="Upgrading your cluster and updating software packages …"/>
 <meta name="description" content="Understand how to upgrade SUSE Linux Enterprise High Availability clusters to new versions or service packs step by step"/>
 <meta name="product-name" content="SUSE Linux Enterprise High Availability"/>
@@ -39,9 +39,9 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "dateCreated": "2026-10-14T00:00+02:00",
-    "dateModified": "2026-10-14T00:00+02:00",
-    "datePublished": "2026-11-02T23:14+02:00",
+    "dateCreated": "2026-11-17T00:00+02:00",
+    "dateModified": "2026-11-17T00:00+02:00",
+    "datePublished": "2026-11-19T07:04+02:00",
     "about": [
 
     ],
@@ -126,14 +126,8 @@
         SLE HA 15) or from a service pack within one major
         release to the next major release (for example, from
         SLE HA 12 SP5 to SLE HA 15).
-      </p></li></ul></div><div id="id-1.4.6.4.4.3.5" data-id-title="No support for mixed clusters and reversion after upgrade" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: No support for mixed clusters and reversion after upgrade</div><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
-        Mixed clusters running on SUSE Linux Enterprise High Availability 12/SUSE Linux Enterprise High Availability 15 are
-        <span><em class="emphasis">not</em></span> supported.
-      </p></li><li class="listitem"><p>
-        After the upgrade process to product version 15, reverting back to
-        product version 12 is <span><em class="emphasis">not</em></span> supported.
-      </p></li></ul></div></div><div id="id-1.4.6.4.4.3.6" data-id-title="Skipping service packs" class="admonition note normal"><img class="symbol" alt="Note" title="Note" src="static/images/icon-note.svg"/><div class="admon-title">Note: Skipping service packs</div><p>
-     The easiest upgrade path is consecutively installing all service packs. For
+      </p></li></ul></div><div id="id-1.4.6.4.4.3.5" data-id-title="Skipping service packs" class="admonition note normal"><img class="symbol" alt="Note" title="Note" src="static/images/icon-note.svg"/><div class="admon-title">Note: Skipping service packs</div><p>
+     The safest upgrade path is consecutively installing all service packs. For
      the SUSE Linux Enterprise 15 product line (GA and the subsequent service
      packs), skipping up to two service packs is also supported when upgrading.
      For example, upgrading from SLE HA 15 SP3 to 15 SP6 is
@@ -153,7 +147,13 @@
     SLES and SLE HA that can be used as a source for upgrading to SLE HA 15. See
     <a class="link" href="https://documentation.suse.com/sle-ha/12-SP5/html/SLE-HA-all/cha-ha-migration.html#sec-ha-migration-upgrade" target="_blank">
     Upgrading your Cluster to the Latest Product Version</a> for SLE HA 12 SP5.
-   </p><div class="procedure" id="pro-ha-migration-offline-12-15" data-id-title="Upgrading from product version 12 to 15: cluster offline upgrade"><div class="title-container"><div class="procedure-title-wrap"><div class="procedure-title"><span class="title-number-name"><span class="title-number">Procedure 29.1: </span><span class="title-name">Upgrading from product version 12 to 15: cluster offline upgrade </span></span><a title="Permalink" class="permalink" href="cha-ha-migration.html#pro-ha-migration-offline-12-15">#</a></div></div><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_migration.xml" title="Edit source document"> </a></div></div><div class="procedure-contents"><div id="id-1.4.6.4.4.5.3.2" data-id-title="Installation from scratch" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: Installation from scratch</div><p>If you decide to install the cluster nodes from scratch (instead
+   </p><div id="id-1.4.6.4.4.5.3" data-id-title="No support for mixed clusters and reversion after upgrade" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: No support for mixed clusters and reversion after upgrade</div><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
+          Mixed clusters running both SLE HA 12 and SLE HA 15 are
+          <span><em class="emphasis">not</em></span> supported.
+        </p></li><li class="listitem"><p>
+          After the upgrade process to product version 15, reverting back to
+          product version 12 is <span><em class="emphasis">not</em></span> supported.
+        </p></li></ul></div></div><div class="procedure" id="pro-ha-migration-offline-12-15" data-id-title="Upgrading from product version 12 to 15: cluster offline upgrade"><div class="title-container"><div class="procedure-title-wrap"><div class="procedure-title"><span class="title-number-name"><span class="title-number">Procedure 29.1: </span><span class="title-name">Upgrading from product version 12 to 15: cluster offline upgrade </span></span><a title="Permalink" class="permalink" href="cha-ha-migration.html#pro-ha-migration-offline-12-15">#</a></div></div><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_migration.xml" title="Edit source document"> </a></div></div><div class="procedure-contents"><div id="id-1.4.6.4.4.5.4.2" data-id-title="Installation from scratch" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: Installation from scratch</div><p>If you decide to install the cluster nodes from scratch (instead
       of upgrading them), see <a class="xref" href="cha-ha-requirements.html#sec-ha-requirements-sw" title="2.2. Software requirements">Section 2.2, “Software requirements”</a> for the
       list of modules required for SUSE Linux Enterprise High Availability 15 SP6. Find more
       information about modules, extensions, and related products in the release
@@ -178,7 +178,7 @@
       migrating to Cluster MD. See <a class="xref" href="cha-ha-clvm.html#sec-ha-clvm-migrate" title="24.7. Online migration from mirror LV to cluster MD">Section 24.7, “Online migration from mirror LV to cluster MD”</a>.
      </p></li><li class="step"><p>
       Log in to a cluster node and start the cluster stack on all nodes:
-     </p><div class="verbatim-wrap"><pre class="screen"><code class="prompt root"># </code><code class="command">crm cluster start --all</code></pre></div><div id="id-1.4.6.4.4.5.3.8.3" data-id-title="--all option only available in version 15 SP4" class="admonition note normal"><img class="symbol" alt="Note" title="Note" src="static/images/icon-note.svg"/><div class="admon-title">Note: <code class="option">--all</code> option only available in version 15 SP4</div><p>
+     </p><div class="verbatim-wrap"><pre class="screen"><code class="prompt root"># </code><code class="command">crm cluster start --all</code></pre></div><div id="id-1.4.6.4.4.5.4.8.3" data-id-title="--all option only available in version 15 SP4" class="admonition note normal"><img class="symbol" alt="Note" title="Note" src="static/images/icon-note.svg"/><div class="admon-title">Note: <code class="option">--all</code> option only available in version 15 SP4</div><p>
        The <code class="option">--all</code> option was added in SUSE Linux Enterprise High Availability 15 SP4.
        In earlier versions, you must run the <code class="command">crm cluster start</code>
        command on each node one by one.
