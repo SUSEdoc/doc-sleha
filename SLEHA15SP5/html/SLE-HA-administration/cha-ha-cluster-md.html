@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Cluster multi-device (Cluster MD) | Administration Guide | SLE HA 15 SP5</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
-<meta name="dcterms.created" content="2026-10-14"/>
-<meta name="dcterms.modified" content="2026-10-14"/>
-<meta name="dcterms.dateSubmitted" content="2026-11-19"/>
+<meta name="dcterms.created" content="2026-11-25"/>
+<meta name="dcterms.modified" content="2026-11-25"/>
+<meta name="dcterms.dateSubmitted" content="2026-12-01"/>
 <meta name="title" content="Cluster multi-device (Cluster MD) | SLE HA 15 SP5"/>
 <meta name="description" content="Learn to create and configure Cluster MD with RAID 1 and RAID 10 for high availability storage in SUSE Linux Enterprise High Availability"/>
 <meta name="product-name" content="SUSE Linux Enterprise High Availability"/>
@@ -39,9 +39,9 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "dateCreated": "2026-10-14T00:00+02:00",
-    "dateModified": "2026-10-14T00:00+02:00",
-    "datePublished": "2026-11-19T07:06+02:00",
+    "dateCreated": "2026-11-25T00:00+02:00",
+    "dateModified": "2026-11-25T00:00+02:00",
+    "datePublished": "2026-12-01T00:02+02:00",
     "about": [
 
     ],
@@ -117,17 +117,19 @@
 --level=mirror --spare-devices=1 --metadata=1.2 \
 /dev/disk/by-id/<em class="replaceable">DEVICE_ID1</em> /dev/disk/by-id/<em class="replaceable">DEVICE_ID2</em> /dev/disk/by-id/<em class="replaceable">DEVICE_ID3</em></code></pre></div></li></ul></div></li><li class="step"><p>Get the UUID and the related md path:</p><div class="verbatim-wrap"><pre class="screen"><code class="prompt root"># </code><code class="command">mdadm --detail --scan</code></pre></div><p>The UUID must match the UUID stored in the superblock. For details on
       the UUID, refer to the <code class="command">mdadm.conf</code> man page.
-     </p></li><li class="step"><p>Open <code class="filename">/etc/mdadm.conf</code> and add the md device name
-     and the devices associated with it. Use the UUID from the previous step: </p><div class="verbatim-wrap"><pre class="screen">DEVICE /dev/disk/by-id/<em class="replaceable">DEVICE_ID1</em> /dev/disk/by-id/<em class="replaceable">DEVICE_ID2</em>
+     </p></li><li class="step"><p>
+      Open a new file, for example, <code class="filename">/etc/mdadm-cluster.conf</code>, and add the
+      md device name and the devices associated with it. Use the UUID from the previous step:
+    </p><div class="verbatim-wrap"><pre class="screen">DEVICE /dev/disk/by-id/<em class="replaceable">DEVICE_ID1</em> /dev/disk/by-id/<em class="replaceable">DEVICE_ID2</em>
 ARRAY /dev/md0 UUID=1d70f103:49740ef1:af2afce5:fcf6a489</pre></div></li><li class="step"><p>Open Csync2's configuration file <code class="filename">/etc/csync2/csync2.cfg</code>
-     and add <code class="filename">/etc/mdadm.conf</code>:</p><div class="verbatim-wrap"><pre class="screen">group ha_group
+     and add <code class="filename">/etc/mdadm-cluster.conf</code>:</p><div class="verbatim-wrap"><pre class="screen">group ha_group
 {
    # ... list of files pruned ...
-   include /etc/mdadm.conf;
+   include /etc/mdadm-cluster.conf;
 }</pre></div></li><li class="step"><p>
      Copy the configuration file to all nodes:
     </p><div class="verbatim-wrap"><pre class="screen"><code class="prompt root"># </code><code class="command">csync2 -xv</code></pre></div></li></ol></div></div></section><section class="sect1" id="sec-ha-cluster-md-ra" data-id-title="Configuring a resource agent"><div class="titlepage"><div><div><div class="title-container"><h2 class="title"><span class="title-number-name"><span class="title-number">25.3 </span><span class="title-name">Configuring a resource agent</span></span> <a title="Permalink" class="permalink" href="cha-ha-cluster-md.html#sec-ha-cluster-md-ra">#</a></h2><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_cluster_md.xml" title="Edit source document"> </a></div></div></div></div></div><p>Configure a CRM resource as follows:</p><div class="procedure"><div class="procedure-contents"><ol class="procedure" type="1"><li class="step"><p>Create a <code class="systemitem">Raid1</code> primitive for the Cluster MD device:</p><div class="verbatim-wrap"><pre class="screen"><code class="prompt custom">crm(live)configure# </code><code class="command">primitive raider Raid1 \
-  params raidconf="/etc/mdadm.conf" raiddev=/dev/md0 \
+  params raidconf="/etc/mdadm-cluster.conf" raiddev=/dev/md0 \
   force_clones=true \
   op monitor timeout=20s interval=10 \
   op start timeout=20s interval=0 \
