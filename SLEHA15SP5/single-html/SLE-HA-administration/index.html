@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Administration Guide | SLE HA 15 SP5</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
-<meta name="dcterms.created" content="2026-11-25"/>
-<meta name="dcterms.modified" content="2026-11-25"/>
+<meta name="dcterms.created" content="2026-11-30"/>
+<meta name="dcterms.modified" content="2026-11-30"/>
 <meta name="dcterms.dateSubmitted" content="2026-12-01"/>
 <meta name="title" content="Administration Guide | SLE HA 15 SP5"/>
 <meta name="description" content="How to set up, configure and maintain clusters using both graphical and command-line interfaces"/>
@@ -38,9 +38,9 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "dateCreated": "2026-11-25T00:00+02:00",
-    "dateModified": "2026-11-25T00:00+02:00",
-    "datePublished": "2026-12-01T00:02+02:00",
+    "dateCreated": "2026-11-30T00:00+02:00",
+    "dateModified": "2026-11-30T00:00+02:00",
+    "datePublished": "2026-12-01T00:30+02:00",
     "about": [
       {
         "@type": "Thing",
@@ -4705,7 +4705,16 @@ scope=status name=fail-count-dlm value=2</pre></div></li><li class="step"><p>
      </p><div class="verbatim-wrap"><pre class="screen"><code class="prompt root"># </code><code class="command">crm resource cleanup <em class="replaceable">RESOURCE</em></code></pre></div><p>
         This command cleans up the resource on all nodes. If the resource is part of a group,
         <code class="systemitem">crmsh</code> also cleans up the other resources in the group.
-      </p></li></ol></div></div></section></section><section class="sect1" id="sec-ha-resource-remove" data-id-title="Removing cluster resources"><div class="titlepage"><div><div><div class="title-container"><h2 class="title"><span class="title-number-name"><span class="title-number">8.6 </span><span class="title-name">Removing cluster resources</span></span> <a title="Permalink" class="permalink" href="#sec-ha-resource-remove">#</a></h2><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_managing_resources.xml" title="Edit source document"> </a></div></div></div></div></div><p>
+      </p></li></ol></div></div><div id="id-1.4.4.6.7.6.3" data-id-title="The difference between cleanup and refresh" class="admonition note normal"><img class="symbol" alt="Note" title="Note" src="static/images/icon-note.svg"/><div class="admon-title">Note: The difference between <code class="command">cleanup</code> and <code class="command">refresh</code></div><p>
+      The commands <code class="command">crm resource cleanup</code> and <code class="command">crm resource refresh</code>
+      are similar, but have different use cases:
+    </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
+          Use <code class="command">crm resource cleanup</code> to reset the resource's fail count after you
+          resolve the issue that caused the failure.
+        </p></li><li class="listitem"><p>
+          Use <code class="command">crm resource refresh</code> to make the cluster recheck the resource's
+          current state.
+        </p></li></ul></div></div></section></section><section class="sect1" id="sec-ha-resource-remove" data-id-title="Removing cluster resources"><div class="titlepage"><div><div><div class="title-container"><h2 class="title"><span class="title-number-name"><span class="title-number">8.6 </span><span class="title-name">Removing cluster resources</span></span> <a title="Permalink" class="permalink" href="#sec-ha-resource-remove">#</a></h2><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_managing_resources.xml" title="Edit source document"> </a></div></div></div></div></div><p>
    To remove a resource from the cluster, follow either the
    Hawk2 or <code class="systemitem">crmsh</code> procedure below to avoid configuration errors.
   </p><section class="sect2" id="sec-conf-hawk2-manage-remove" data-id-title="Removing cluster resources with Hawk2"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">8.6.1 </span><span class="title-name">Removing cluster resources with Hawk2</span></span> <a title="Permalink" class="permalink" href="#sec-conf-hawk2-manage-remove">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_managing_resources.xml" title="Edit source document"> </a></div></div></div></div></div><div class="procedure" id="pro-hawk2-rsc-rm" data-id-title="Removing a cluster resource"><div class="title-container"><div class="procedure-title-wrap"><div class="procedure-title"><span class="title-number-name"><span class="title-number">Procedure 8.7: </span><span class="title-name">Removing a cluster resource </span></span><a title="Permalink" class="permalink" href="#pro-hawk2-rsc-rm">#</a></div></div><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a><a target="_blank" class="icon-editsource" href="https://github.com/SUSE/doc-sleha/edit/main/xml/ha_managing_resources.xml" title="Edit source document"> </a></div></div><div class="procedure-contents"><ol class="procedure" type="1"><li class="step"><p>
